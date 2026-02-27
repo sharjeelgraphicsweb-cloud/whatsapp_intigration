@@ -31,6 +31,9 @@ return [
 
     'connections' => [
 
+        // --------------------------------------------------------------------
+        //  default sqlite / mysql / etc. configurations defined originally
+        // --------------------------------------------------------------------
         'sqlite' => [
             'driver' => 'sqlite',
             'url' => env('DB_URL'),
@@ -41,6 +44,24 @@ return [
             'journal_mode' => null,
             'synchronous' => null,
             'transaction_mode' => 'DEFERRED',
+        ],
+
+        // --------------------------------------------------------------------
+        //  Custom MongoDB connection used by WhatsApp models.
+        //  Laravel does not ship with this by default, so we add it here.
+        //  Requires the mongodb/laravel or jenssegers/mongodb package.
+        // --------------------------------------------------------------------
+        'mongodb' => [
+            'driver'   => 'mongodb',
+            'host'     => env('DB_HOST', '127.0.0.1'),
+            'port'     => env('DB_PORT', 27017),
+            'database' => env('DB_DATABASE'),
+            'username' => env('DB_USERNAME'),
+            'password' => env('DB_PASSWORD'),
+            'options'  => [
+                // sets the authentication database required by mongo 3
+                'authSource' => env('DB_AUTHENTICATION_DATABASE', 'admin'),
+            ],
         ],
 
         'mysql' => [

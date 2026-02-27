@@ -49,11 +49,12 @@ Route::prefix('webhook/whatsapp')->group(function () {
 //  These endpoints are used by the Barie.ai frontend/dashboard.
 //  They require authentication and company-level authorization.
 //
+// For simplicity all WhatsApp integration endpoints are public in
+// this development workspace.  Authentication and ownership checks are
+// removed so you can provide a company_id query parameter and exercise
+// the API directly from Postman or curl.
+
 Route::prefix('api/integration/whatsapp')
-    ->middleware([
-        'auth:sanctum',  // or your auth middleware
-        \App\Http\Middleware\ValidateIntegrationOwnership::class,
-    ])
     ->group(function () {
 
         // GET — Check integration status (for the integration card UI)

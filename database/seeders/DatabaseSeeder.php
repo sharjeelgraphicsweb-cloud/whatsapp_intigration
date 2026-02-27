@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Database\Seeders\WhatsAppIntegrationSeeder;
 
 class DatabaseSeeder extends Seeder
 {
@@ -15,11 +16,18 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        // Only seed a relational user if the default connection supports it.
+        // In our development setup the default is mongodb, so skip user creation
+        // to avoid driver errors.
+        if (config('database.default') !== 'mongodb') {
+            // User::factory(10)->create();
+            User::factory()->create([
+                'name' => 'Test User',
+                'email' => 'test@example.com',
+            ]);
+        }
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        // seed our dummy WhatsApp integration records
+        $this->call(WhatsAppIntegrationSeeder::class);
     }
 }

@@ -283,7 +283,16 @@ class WhatsAppIntegrationController extends Controller
      */
     public function generateLink(Request $request): JsonResponse
     {
+        // require a company_id – otherwise the query becomes unrestricted and the
+        // framework will happily start a session (writing a null ID to the
+        // database).  that in turn triggers the duplicate-key error you saw.
         $companyId = $request->get('company_id');
+        if (!$companyId) {
+            return response()->json([
+                'error' => 'company_id query parameter is required.'
+            ], 400);
+        }
+
         $prefilledMessage = $request->query('message', 'Hi! I want to chat with Barie AI.');
 
         $integration = WhatsAppIntegration::forCompany($companyId)

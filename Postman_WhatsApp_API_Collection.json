@@ -1,0 +1,146 @@
+{
+  "info": {
+    "name": "Barie Backend - WhatsApp API",
+    "description": "Collection to exercise the WhatsApp integration endpoints.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "GET /api/integration/whatsapp/status",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{auth_token}}" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/integration/whatsapp/status?company_id={{company_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["api","integration","whatsapp","status"],
+          "query": [
+            { "key": "company_id", "value": "{{company_id}}" }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET /api/integration/whatsapp/redirect",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{auth_token}}" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/integration/whatsapp/redirect",
+          "host": ["{{base_url}}"],
+          "path": ["api","integration","whatsapp","redirect"]
+        }
+      }
+    },
+    {
+      "name": "GET /api/integration/whatsapp/callback",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{auth_token}}" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/integration/whatsapp/callback?code={{auth_code}}",
+          "host": ["{{base_url}}"],
+          "path": ["api","integration","whatsapp","callback"],
+          "query": [
+            { "key": "code", "value": "{{auth_code}}" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "POST /api/integration/whatsapp/connect",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{auth_token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"code\": \"{{auth_code}}\",\n  \"phone_number_id\": \"{{phone_number_id}}\",\n  \"waba_id\": \"{{waba_id}}\",\n  \"business_id\": \"{{business_id}}\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/integration/whatsapp/connect",
+          "host": ["{{base_url}}"],
+          "path": ["api","integration","whatsapp","connect"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "POST /api/integration/whatsapp/disconnect",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{auth_token}}" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/integration/whatsapp/disconnect",
+          "host": ["{{base_url}}"],
+          "path": ["api","integration","whatsapp","disconnect"]
+        }
+      }
+    },
+    {
+      "name": "GET /api/integration/whatsapp/generate-link",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{auth_token}}" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/integration/whatsapp/generate-link?message=Hello",
+          "host": ["{{base_url}}"],
+          "path": ["api","integration","whatsapp","generate-link"],
+          "query": [
+            { "key": "message", "value": "Hello" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "GET /webhook/whatsapp (verify)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/webhook/whatsapp?hub_mode=subscribe&hub_challenge=12345&hub_verify_token={{WHATSAPP_WEBHOOK_VERIFY_TOKEN}}",
+          "host": ["{{base_url}}"],
+          "path": ["webhook","whatsapp"],
+          "query": [
+            { "key": "hub_mode", "value": "subscribe" },
+            { "key": "hub_challenge", "value": "12345" },
+            { "key": "hub_verify_token", "value": "{{WHATSAPP_WEBHOOK_VERIFY_TOKEN}}" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "POST /webhook/whatsapp (payload)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "X-Hub-Signature-256", "value": "sha256={{webhook_signature}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"object\": \"whatsapp_business_account\",\n  \"entry\": [\n    {\n      \"id\": \"{{waba_id}}\",\n      \"changes\": [\n        {\n          \"value\": {\n            \"metadata\": {\n              \"phone_number_id\": \"{{phone_number_id}}\"\n            },\n            \"messages\": [\n              {\n                \"from\": \"1234567890\",\n                \"id\": \"wamid.sample\",\n                \"timestamp\": \"{{timestamp}}\",\n                \"text\": { \"body\": \"Hi\" },\n                \"type\": \"text\"\n              }\n            ]\n          },\n          \"field\": \"messages\"\n        }\n      ]\n    }\n  ]\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/webhook/whatsapp",
+          "host": ["{{base_url}}"],
+          "path": ["webhook","whatsapp"]
+        }
+      }
+    }
+  ],
+  "event": []
+}
