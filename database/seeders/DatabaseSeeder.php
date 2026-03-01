@@ -6,6 +6,7 @@ use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Database\Seeders\WhatsAppIntegrationSeeder;
+use Database\Seeders\WhatsAppChatSeeder;
 
 class DatabaseSeeder extends Seeder
 {
@@ -29,5 +30,8 @@ class DatabaseSeeder extends Seeder
 
         // seed our dummy WhatsApp integration records
         $this->call(WhatsAppIntegrationSeeder::class);
+
+        // also create sample chats/messages so the company_id can return a reply
+        $this->call(WhatsAppChatSeeder::class);
     }
 }

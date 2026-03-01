@@ -80,4 +80,8 @@ Route::prefix('api/integration/whatsapp')
         // GET — Generate wa.me shareable link
         Route::get('/generate-link', [WhatsAppIntegrationController::class, 'generateLink'])
             ->name('whatsapp.integration.generate-link');
+
+        // testing endpoint to return a canned outbound message
+        Route::get('/dummy-reply', [WhatsAppIntegrationController::class, 'dummyReply'])
+            ->name('whatsapp.integration.dummy-reply');
     });

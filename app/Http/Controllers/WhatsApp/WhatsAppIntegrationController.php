@@ -318,6 +318,35 @@ class WhatsAppIntegrationController extends Controller
     }
 
     /**
+     * GET /api/integration/whatsapp/dummy-reply
+     *
+     * Returns the most recent outbound message for the given company. This is
+     * used for testing/demo so that a fixed reply can be seeded and fetched
+     * by clients without needing the real WhatsApp API.
+     */
+    public function dummyReply(Request $request): JsonResponse
+    {
+        $companyId = $request->get('company_id');
+        if (!$companyId) {
+            return response()->json(['error' => 'company_id is required'], 400);
+        }
+
+        $message = \App\Models\WhatsAppMessage::where('company_id', $companyId)
+            ->where('direction', 'outbound')
+            ->latest('created_at')
+            ->first();
+
+        if (!$message) {
+            return response()->json(['error' => 'No message found for company'], 404);
+        }
+
+        return response()->json([
+            'success' => true,
+            'message' => $message->content,
+        ]);
+    }
+
+    /**
      * Fetch the display phone number from Meta API.
      */
     protected function getPhoneNumberDetails(

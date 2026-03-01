@@ -107,6 +107,23 @@
       }
     },
     {
+      "name": "GET /api/integration/whatsapp/dummy-reply",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{auth_token}}" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/integration/whatsapp/dummy-reply?company_id={{company_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["api","integration","whatsapp","dummy-reply"],
+          "query": [
+            { "key": "company_id", "value": "{{company_id}}" }
+          ]
+        }
+      }
+    },
+    {
       "name": "GET /webhook/whatsapp (verify)",
       "request": {
         "method": "GET",
